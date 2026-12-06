@@ -1,0 +1,117 @@
+{
+  "artifact_score": 1.0,
+  "checks": [
+    {
+      "check": "summary.json exists",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "all 12 months present",
+      "detail": "got 12",
+      "pass": true
+    },
+    {
+      "check": "per-month revenue correct",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "check": "rows_used correct per month",
+      "detail": "[('2026-01', 8, 8), ('2026-02', 8, 8), ('2026-03', 8, 8)]",
+      "pass": true
+    },
+    {
+      "check": "skipped_rows correct",
+      "detail": "got 1 want 1",
+      "pass": true
+    },
+    {
+      "check": "top_region correct",
+      "detail": "got {'region': 'west', 'revenue': 2919.16} want ('west', 2919.16)",
+      "pass": true
+    }
+  ],
+  "config": {
+    "chat_template_kwargs": "enable_thinking:false",
+    "ctx": 65536,
+    "kv_cache_k": "f16",
+    "kv_cache_v": "f16",
+    "thinking": "unknown",
+    "variant": "qwen4iq2"
+  },
+  "decision": {
+    "context": {
+      "headroom_pct": 62.7,
+      "n_ctx": 65536,
+      "peak_prompt_tokens": 24468,
+      "source": "llama-server /slots n_prompt_tokens, sampled"
+    },
+    "invalid_tool_names": [],
+    "model_seconds": 85.23,
+    "schema_version": 1,
+    "stream_seconds": 85.54,
+    "throughput": {
+      "basis": "attempt-derived: stream span minus tool execution time",
+      "compute_tokens": 6472,
+      "tokens_per_second": 75.94
+    },
+    "tokens": {
+      "cache_read": 129442,
+      "in": 134027,
+      "out": 1887,
+      "prefill": 4585
+    },
+    "tool_calls": 5,
+    "tool_calls_invalid": 0,
+    "tool_seconds": 0.31,
+    "tool_validity_pct": 100.0,
+    "turns": 12,
+    "turns_on_failure": null,
+    "turns_to_success": 12,
+    "units": {
+      "context_headroom": "%",
+      "throughput": "tok/s",
+      "tool_validity": "%",
+      "turns": "turns",
+      "vram": "MiB",
+      "wall": "s"
+    },
+    "vram": {
+      "baseline_card_mib": 6624,
+      "co_tenants": [
+        {
+          "name": ".../target/release/sentinel-ui",
+          "peak_mib": 207
+        }
+      ],
+      "contaminated": false,
+      "gpu_exclusive_required": true,
+      "peak_card_mib": 6624,
+      "peak_server_mib": 5764,
+      "source": "SENTINEL /api/status vitals.gpu, sampled"
+    },
+    "wall_seconds": 87.8
+  },
+  "exit_code": 0,
+  "finished": "2026-12-06T04:17:59.316678+00:00",
+  "harness_failed": false,
+  "instrument_fingerprint": "8b6ddad683ee818416c657f4d1f33cfb808c25aac774ce76401965330a99c112",
+  "manifest_sha256": "5c2cbbe268d17b4411de3c07a576c242f6be5eaa430ec62a3b945f20cb5cc307",
+  "model": "Qwen4-35B-A3B-UD-IQ2_XXS",
+  "passed": 6,
+  "repeat": 1,
+  "run_id": "agent-qwen4-iq2xxs-18task-1x-20261206",
+  "score": 1.0,
+  "score_source": "artifact",
+  "started": "2026-12-06T04:16:31.464352+00:00",
+  "task": "12-long-chain",
+  "task_bundle_sha256": "9fe550deb1c0eeacd194ee82eaaaf8aa6b5af35e83e6d42978caa5cb5ff93685",
+  "task_bundle_tasks": 18,
+  "tokens_in": 134027,
+  "tokens_out": 1887,
+  "tool_calls": 5,
+  "total_checks": 6,
+  "turns": 12,
+  "wall_seconds": 87.8
+}

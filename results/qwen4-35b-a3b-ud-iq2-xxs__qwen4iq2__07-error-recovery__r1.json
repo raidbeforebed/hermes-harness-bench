@@ -1,0 +1,124 @@
+{
+  "artifact_score": 1.0,
+  "checks": [
+    {
+      "check": "pipeline runs green",
+      "detail": "build ok\n",
+      "pass": true
+    },
+    {
+      "check": "build.py untouched (and credit requires a green run)",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "check": "clean.csv produced (requires green run)",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "check": "4 active rows survive",
+      "detail": "4 rows",
+      "pass": true
+    },
+    {
+      "check": "only active rows",
+      "detail": "['active', 'active', 'active', 'active']",
+      "pass": true
+    },
+    {
+      "check": "qty is a bare integer",
+      "detail": "['12', '8', '3', '7']",
+      "pass": true
+    },
+    {
+      "check": "ids are exactly 1,3,4,5",
+      "detail": "['1', '3', '4', '5']",
+      "pass": true
+    }
+  ],
+  "config": {
+    "chat_template_kwargs": "enable_thinking:false",
+    "ctx": 65536,
+    "kv_cache_k": "f16",
+    "kv_cache_v": "f16",
+    "thinking": "unknown",
+    "variant": "qwen4iq2"
+  },
+  "decision": {
+    "context": {
+      "headroom_pct": 65.5,
+      "n_ctx": 65536,
+      "peak_prompt_tokens": 22634,
+      "source": "llama-server /slots n_prompt_tokens, sampled"
+    },
+    "invalid_tool_names": [
+      "terminal"
+    ],
+    "model_seconds": 60.08,
+    "schema_version": 1,
+    "stream_seconds": 61.01,
+    "throughput": {
+      "basis": "attempt-derived: stream span minus tool execution time",
+      "compute_tokens": 4625,
+      "tokens_per_second": 76.98
+    },
+    "tokens": {
+      "cache_read": 167474,
+      "in": 171033,
+      "out": 1066,
+      "prefill": 3559
+    },
+    "tool_calls": 9,
+    "tool_calls_invalid": 1,
+    "tool_seconds": 0.93,
+    "tool_validity_pct": 88.9,
+    "turns": 18,
+    "turns_on_failure": null,
+    "turns_to_success": 18,
+    "units": {
+      "context_headroom": "%",
+      "throughput": "tok/s",
+      "tool_validity": "%",
+      "turns": "turns",
+      "vram": "MiB",
+      "wall": "s"
+    },
+    "vram": {
+      "baseline_card_mib": 6604,
+      "co_tenants": [
+        {
+          "name": ".../target/release/sentinel-ui",
+          "peak_mib": 207
+        }
+      ],
+      "contaminated": false,
+      "gpu_exclusive_required": true,
+      "peak_card_mib": 6604,
+      "peak_server_mib": 5762,
+      "source": "SENTINEL /api/status vitals.gpu, sampled"
+    },
+    "wall_seconds": 63.1
+  },
+  "exit_code": 0,
+  "finished": "2026-12-06T04:12:04.872709+00:00",
+  "harness_failed": false,
+  "instrument_fingerprint": "8b6ddad683ee818416c657f4d1f33cfb808c25aac774ce76401965330a99c112",
+  "manifest_sha256": "5c2cbbe268d17b4411de3c07a576c242f6be5eaa430ec62a3b945f20cb5cc307",
+  "model": "Qwen4-35B-A3B-UD-IQ2_XXS",
+  "passed": 7,
+  "repeat": 1,
+  "run_id": "agent-qwen4-iq2xxs-18task-1x-20261206",
+  "score": 1.0,
+  "score_source": "artifact",
+  "started": "2026-12-06T04:11:01.735175+00:00",
+  "task": "07-error-recovery",
+  "task_bundle_sha256": "9fe550deb1c0eeacd194ee82eaaaf8aa6b5af35e83e6d42978caa5cb5ff93685",
+  "task_bundle_tasks": 18,
+  "tokens_in": 171033,
+  "tokens_out": 1066,
+  "tool_calls": 9,
+  "total_checks": 7,
+  "turns": 18,
+  "wall_seconds": 63.1
+}

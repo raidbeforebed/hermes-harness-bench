@@ -1,0 +1,124 @@
+{
+  "artifact_score": 1.0,
+  "checks": [
+    {
+      "check": "report.json exists",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "check": "valid JSON",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "required keys",
+      "detail": "['by_customer', 'shipped_revenue', 'total_orders']",
+      "pass": true
+    },
+    {
+      "check": "total_orders == 7",
+      "detail": "7",
+      "pass": true
+    },
+    {
+      "check": "all 4 customers present",
+      "detail": "['Acme Corp', 'Beta LLC', 'Delta Co', 'Gamma Inc']",
+      "pass": true
+    },
+    {
+      "check": "per-customer orders+revenue",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "check": "shipped_revenue == 149.97",
+      "detail": "149.97",
+      "pass": true
+    }
+  ],
+  "config": {
+    "chat_template_kwargs": "enable_thinking:false",
+    "ctx": 65536,
+    "kv_cache_k": "f16",
+    "kv_cache_v": "f16",
+    "thinking": "unknown",
+    "variant": "qwen4iq2"
+  },
+  "decision": {
+    "context": {
+      "headroom_pct": 64.1,
+      "n_ctx": 65536,
+      "peak_prompt_tokens": 23532,
+      "source": "llama-server /slots n_prompt_tokens, sampled"
+    },
+    "invalid_tool_names": [
+      "execute_code"
+    ],
+    "model_seconds": 122.26,
+    "schema_version": 1,
+    "stream_seconds": 122.94,
+    "throughput": {
+      "basis": "attempt-derived: stream span minus tool execution time",
+      "compute_tokens": 23541,
+      "tokens_per_second": 192.55
+    },
+    "tokens": {
+      "cache_read": 196867,
+      "in": 218719,
+      "out": 1689,
+      "prefill": 21852
+    },
+    "tool_calls": 9,
+    "tool_calls_invalid": 1,
+    "tool_seconds": 0.68,
+    "tool_validity_pct": 88.9,
+    "turns": 20,
+    "turns_on_failure": null,
+    "turns_to_success": 20,
+    "units": {
+      "context_headroom": "%",
+      "throughput": "tok/s",
+      "tool_validity": "%",
+      "turns": "turns",
+      "vram": "MiB",
+      "wall": "s"
+    },
+    "vram": {
+      "baseline_card_mib": 7066,
+      "co_tenants": [
+        {
+          "name": ".../target/release/sentinel-ui",
+          "peak_mib": 207
+        }
+      ],
+      "contaminated": false,
+      "gpu_exclusive_required": true,
+      "peak_card_mib": 7066,
+      "peak_server_mib": 6212,
+      "source": "SENTINEL /api/status vitals.gpu, sampled"
+    },
+    "wall_seconds": 124.9
+  },
+  "exit_code": 0,
+  "finished": "2026-12-06T04:06:17.943105+00:00",
+  "harness_failed": false,
+  "instrument_fingerprint": "8b6ddad683ee818416c657f4d1f33cfb808c25aac774ce76401965330a99c112",
+  "manifest_sha256": "5c2cbbe268d17b4411de3c07a576c242f6be5eaa430ec62a3b945f20cb5cc307",
+  "model": "Qwen4-35B-A3B-UD-IQ2_XXS",
+  "passed": 7,
+  "repeat": 1,
+  "run_id": "agent-qwen4-iq2xxs-18task-1x-20261206",
+  "score": 1.0,
+  "score_source": "artifact",
+  "started": "2026-12-06T04:04:12.958169+00:00",
+  "task": "01-json-extract",
+  "task_bundle_sha256": "9fe550deb1c0eeacd194ee82eaaaf8aa6b5af35e83e6d42978caa5cb5ff93685",
+  "task_bundle_tasks": 18,
+  "tokens_in": 218719,
+  "tokens_out": 1689,
+  "tool_calls": 9,
+  "total_checks": 7,
+  "turns": 20,
+  "wall_seconds": 124.9
+}

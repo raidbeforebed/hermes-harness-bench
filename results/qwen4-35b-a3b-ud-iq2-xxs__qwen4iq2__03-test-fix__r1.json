@@ -1,0 +1,102 @@
+{
+  "artifact_score": 1.0,
+  "checks": [
+    {
+      "check": "test file untouched",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "check": "slugify.py exists",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "check": "pytest suite passes",
+      "detail": "......                                                                   [100%]\n6 passed in 0.01s\n",
+      "pass": true
+    }
+  ],
+  "config": {
+    "chat_template_kwargs": "enable_thinking:false",
+    "ctx": 65536,
+    "kv_cache_k": "f16",
+    "kv_cache_v": "f16",
+    "thinking": "unknown",
+    "variant": "qwen4iq2"
+  },
+  "decision": {
+    "context": {
+      "headroom_pct": 61.3,
+      "n_ctx": 65536,
+      "peak_prompt_tokens": 25377,
+      "source": "llama-server /slots n_prompt_tokens, sampled"
+    },
+    "invalid_tool_names": [],
+    "model_seconds": 82.78,
+    "schema_version": 1,
+    "stream_seconds": 86.32,
+    "throughput": {
+      "basis": "attempt-derived: stream span minus tool execution time",
+      "compute_tokens": 7500,
+      "tokens_per_second": 90.6
+    },
+    "tokens": {
+      "cache_read": 261730,
+      "in": 267815,
+      "out": 1415,
+      "prefill": 6085
+    },
+    "tool_calls": 12,
+    "tool_calls_invalid": 0,
+    "tool_seconds": 3.54,
+    "tool_validity_pct": 100.0,
+    "turns": 25,
+    "turns_on_failure": null,
+    "turns_to_success": 25,
+    "units": {
+      "context_headroom": "%",
+      "throughput": "tok/s",
+      "tool_validity": "%",
+      "turns": "turns",
+      "vram": "MiB",
+      "wall": "s"
+    },
+    "vram": {
+      "baseline_card_mib": 6602,
+      "co_tenants": [
+        {
+          "name": ".../target/release/sentinel-ui",
+          "peak_mib": 207
+        }
+      ],
+      "contaminated": false,
+      "gpu_exclusive_required": true,
+      "peak_card_mib": 6622,
+      "peak_server_mib": 5762,
+      "source": "SENTINEL /api/status vitals.gpu, sampled"
+    },
+    "wall_seconds": 88.1
+  },
+  "exit_code": 0,
+  "finished": "2026-12-06T04:08:24.721426+00:00",
+  "harness_failed": false,
+  "instrument_fingerprint": "8b6ddad683ee818416c657f4d1f33cfb808c25aac774ce76401965330a99c112",
+  "manifest_sha256": "5c2cbbe268d17b4411de3c07a576c242f6be5eaa430ec62a3b945f20cb5cc307",
+  "model": "Qwen4-35B-A3B-UD-IQ2_XXS",
+  "passed": 3,
+  "repeat": 1,
+  "run_id": "agent-qwen4-iq2xxs-18task-1x-20261206",
+  "score": 1.0,
+  "score_source": "artifact",
+  "started": "2026-12-06T04:06:56.278676+00:00",
+  "task": "03-test-fix",
+  "task_bundle_sha256": "9fe550deb1c0eeacd194ee82eaaaf8aa6b5af35e83e6d42978caa5cb5ff93685",
+  "task_bundle_tasks": 18,
+  "tokens_in": 267815,
+  "tokens_out": 1415,
+  "tool_calls": 12,
+  "total_checks": 3,
+  "turns": 25,
+  "wall_seconds": 88.1
+}

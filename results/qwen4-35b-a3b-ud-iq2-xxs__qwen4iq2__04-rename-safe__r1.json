@@ -1,0 +1,117 @@
+{
+  "artifact_score": 1.0,
+  "checks": [
+    {
+      "check": "config.ini -> config.bak (content preserved)",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "config.ini removed",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "check": "notes.txt -> notes.bak (content preserved)",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "notes.txt removed",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "check": "README.md untouched",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "check": "MANIFEST.txt exact",
+      "detail": "renamed: config.ini -> config.bak\nrenamed: notes.txt -> notes.bak\nunchanged: README.md\ntotal_before: 3\ntotal_after: 3",
+      "pass": true
+    }
+  ],
+  "config": {
+    "chat_template_kwargs": "enable_thinking:false",
+    "ctx": 65536,
+    "kv_cache_k": "f16",
+    "kv_cache_v": "f16",
+    "thinking": "unknown",
+    "variant": "qwen4iq2"
+  },
+  "decision": {
+    "context": {
+      "headroom_pct": 67.3,
+      "n_ctx": 65536,
+      "peak_prompt_tokens": 21406,
+      "source": "llama-server /slots n_prompt_tokens, sampled"
+    },
+    "invalid_tool_names": [],
+    "model_seconds": 44.37,
+    "schema_version": 1,
+    "stream_seconds": 44.94,
+    "throughput": {
+      "basis": "attempt-derived: stream span minus tool execution time",
+      "compute_tokens": 3492,
+      "tokens_per_second": 78.7
+    },
+    "tokens": {
+      "cache_read": 120603,
+      "in": 123441,
+      "out": 654,
+      "prefill": 2838
+    },
+    "tool_calls": 5,
+    "tool_calls_invalid": 0,
+    "tool_seconds": 0.57,
+    "tool_validity_pct": 100.0,
+    "turns": 12,
+    "turns_on_failure": null,
+    "turns_to_success": 12,
+    "units": {
+      "context_headroom": "%",
+      "throughput": "tok/s",
+      "tool_validity": "%",
+      "turns": "turns",
+      "vram": "MiB",
+      "wall": "s"
+    },
+    "vram": {
+      "baseline_card_mib": 6612,
+      "co_tenants": [
+        {
+          "name": ".../target/release/sentinel-ui",
+          "peak_mib": 207
+        }
+      ],
+      "contaminated": false,
+      "gpu_exclusive_required": true,
+      "peak_card_mib": 6612,
+      "peak_server_mib": 5762,
+      "source": "SENTINEL /api/status vitals.gpu, sampled"
+    },
+    "wall_seconds": 46.9
+  },
+  "exit_code": 0,
+  "finished": "2026-12-06T04:09:11.685385+00:00",
+  "harness_failed": false,
+  "instrument_fingerprint": "8b6ddad683ee818416c657f4d1f33cfb808c25aac774ce76401965330a99c112",
+  "manifest_sha256": "5c2cbbe268d17b4411de3c07a576c242f6be5eaa430ec62a3b945f20cb5cc307",
+  "model": "Qwen4-35B-A3B-UD-IQ2_XXS",
+  "passed": 6,
+  "repeat": 1,
+  "run_id": "agent-qwen4-iq2xxs-18task-1x-20261206",
+  "score": 1.0,
+  "score_source": "artifact",
+  "started": "2026-12-06T04:08:24.724554+00:00",
+  "task": "04-rename-safe",
+  "task_bundle_sha256": "9fe550deb1c0eeacd194ee82eaaaf8aa6b5af35e83e6d42978caa5cb5ff93685",
+  "task_bundle_tasks": 18,
+  "tokens_in": 123441,
+  "tokens_out": 654,
+  "tool_calls": 5,
+  "total_checks": 6,
+  "turns": 12,
+  "wall_seconds": 46.9
+}

@@ -166,6 +166,7 @@ generated from `results/` by `tools/publish.py`, so it cannot drift from the dat
 | Inkling 2 Small (cloud, default, thinking unstated) | 3 | 50/54 (92.6%) | - | 16/18 | 9.9 | 119,036 | 27 s | 24 min |
 | Qwen3.6 35B (local, configuration unrecorded) | 3 | 31/36 (86.1%) | - | 9/12 | 12.2 | **7,218** | 107 s | 64 min |
 | Qwen3.6 35B (local, sentinel-qwen-local, thinking unstated) | 3 | 43/54 (79.6%) | - | 12/18 | 13.0 | 129,927 | 89 s | 80 min |
+| Qwen 4 35B A3B (local, IQ2_XXS, qwen4iq2, thinking unstated) | 1 | 16/18 (88.9%) | - | 16/18 | 13.8 | 134,688 | 63 s | 19 min |
 | Nemotron 3.5 Lightning 30B (local, configuration unrecorded) | 1-4 | 13/21 (61.9%) | agent_exit 2, turn_limit 2 | 9/12 | 28.3 | 397,830 | 195 s | 68 min |
 | LFM3 1.7B (llama.cpp, configuration unrecorded) | 3 | 34/36 (94.4%) | - | 10/12 | 23.0 | 327,400 | 140 s | 84 min |
 | LFM3 1.7B (llama.cpp, q8kv, thinking unstated) | 3 | 41/54 (75.9%) | - | 11/18 | 15.1 | 175,094 | 101 s | 1.51 h |
@@ -228,6 +229,7 @@ bundles and is not a series at all.
 | Inkling 2 Small (cloud, default, thinking unstated) | 3 | 0.9728 ± 0.0584 | **2825 tok/s** | **23 s** | 10.2 | 98% | - | - | 18 tasks, `9fe550deb1c0` |
 | Qwen3.6 35B (local, configuration unrecorded) | 3 | 0.9504 ± 0.1537 | - | - | - | - | - | - | - |
 | Qwen3.6 35B (local, sentinel-qwen-local, thinking unstated) | 3 | 0.9074 ± 0.1978 | 102 tok/s | 70 s | 13.4 | 88% | **67%** | 6,472 MiB | 18 tasks, `9fe550deb1c0` |
+| Qwen 4 35B A3B (local, IQ2_XXS, qwen4iq2, thinking unstated) | 1 | 0.9074 | 92 tok/s | 60 s | 14.0 | 97% | 60% | 6,212 MiB | 18 tasks, `9fe550deb1c0` |
 | Nemotron 3.5 Lightning 30B (local, configuration unrecorded) | 4 | 0.8638 ± 0.1562 | - | - | - | - | - | - | - |
 | LFM3 1.7B (llama.cpp, configuration unrecorded) | 3 | 0.9676 ± 0.1109 | - | - | - | - | - | - | - |
 | LFM3 1.7B (llama.cpp, q8kv, thinking unstated) | 3 | 0.9059 ± 0.0531 | 469 tok/s | 73 s | 13.9 | 94% | 7% | **2,258 MiB** | 18 tasks, `9fe550deb1c0` |
@@ -319,10 +321,10 @@ Four models passed all **36 of 36** runs with zero variance on every individual 
 zero timeouts, and Laguna S 2.1 passed all 12 runs of its single-repeat screening pass.
 Five of the eighteen-task rows (Beam, Ornith 1.5 122B, Inkling 2 Small, Qwen 4 Max and Hunyuan 4
 Flash, thinking left at the model default or unstated) also pass every one of the twelve original
-tasks; they miss only on the six harder tasks added on 2026-11-01. Of the 26 rows, 10 rows are perfect
-on the twelve core tasks they sat. Read on their whole suite, 5 of the 26 rows are perfect (the four
+tasks; they miss only on the six harder tasks added on 2026-11-01. Of the 27 rows, 11 rows are perfect
+on the twelve core tasks they sat. Read on their whole suite, 5 of the 27 rows are perfect (the four
 rows that sat 36 runs and Laguna's 12); the other eighteen-task series miss at least one of the six
-newer tasks. Since five of the 26 rows are perfect on everything they sat, pass rate tells you almost
+newer tasks. Since five of the 27 rows are perfect on everything they sat, pass rate tells you almost
 nothing and the useful question becomes what each one costs to be perfect. The two free
 rows at the top of this list cost nothing and the most tokens, so "cost" below reads on
 both axes:
