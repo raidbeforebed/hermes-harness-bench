@@ -53,8 +53,8 @@
 <rect x="451" y="574" width="156.8" height="20" rx="4" fill="#c0caf5" opacity="0.85"/>
 <text x="617.8" y="588" fill="#e6edf3" font-size="12.5" font-weight="600">132,713</text>
 <text x="437" y="621" fill="#c9d1d9" font-size="13" text-anchor="end">Qwen 4 35B A3B (local, IQ2_XXS, qwen4iq2, thinking unstated)</text>
-<rect x="451" y="608" width="159.1" height="20" rx="4" fill="#ffd166" opacity="0.85"/>
-<text x="620.1" y="622" fill="#e6edf3" font-size="12.5" font-weight="600">134,688</text>
+<rect x="451" y="608" width="161.7" height="20" rx="4" fill="#ffd166" opacity="0.85"/>
+<text x="622.7" y="622" fill="#e6edf3" font-size="12.5" font-weight="600">136,862</text>
 <text x="437" y="655" fill="#c9d1d9" font-size="13" text-anchor="end">Gemma 4 (cloud, configuration unrecorded)</text>
 <rect x="451" y="642" width="162.5" height="20" rx="4" fill="#9ece6a" opacity="0.85"/>
 <text x="623.5" y="656" fill="#e6edf3" font-size="12.5" font-weight="600">137,578</text>

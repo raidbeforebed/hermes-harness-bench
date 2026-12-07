@@ -57,12 +57,12 @@
 <text x="437" y="647" fill="#c9d1d9" font-size="13" text-anchor="end">Ornith 1.5 9B (llama.cpp, q8kv, thinking unstated)</text>
 <rect x="451" y="634" width="217.2" height="20" rx="4" fill="#c0caf5" opacity="0.85"/>
 <text x="678.2" y="648" fill="#e6edf3" font-size="12.5" font-weight="600">13.1</text>
-<text x="437" y="681" fill="#c9d1d9" font-size="13" text-anchor="end">Beam (configuration unrecorded)</text>
-<rect x="451" y="668" width="223.5" height="20" rx="4" fill="#e0af68" opacity="0.85"/>
-<text x="684.5" y="682" fill="#e6edf3" font-size="12.5" font-weight="600">13.5</text>
-<text x="437" y="715" fill="#c9d1d9" font-size="13" text-anchor="end">Qwen 4 35B A3B (local, IQ2_XXS, qwen4iq2, thinking unstated)</text>
-<rect x="451" y="702" width="228.5" height="20" rx="4" fill="#ffd166" opacity="0.85"/>
-<text x="689.5" y="716" fill="#e6edf3" font-size="12.5" font-weight="600">13.8</text>
+<text x="437" y="681" fill="#c9d1d9" font-size="13" text-anchor="end">Qwen 4 35B A3B (local, IQ2_XXS, qwen4iq2, thinking unstated)</text>
+<rect x="451" y="668" width="219.9" height="20" rx="4" fill="#ffd166" opacity="0.85"/>
+<text x="680.9" y="682" fill="#e6edf3" font-size="12.5" font-weight="600">13.3</text>
+<text x="437" y="715" fill="#c9d1d9" font-size="13" text-anchor="end">Beam (configuration unrecorded)</text>
+<rect x="451" y="702" width="223.5" height="20" rx="4" fill="#e0af68" opacity="0.85"/>
+<text x="684.5" y="716" fill="#e6edf3" font-size="12.5" font-weight="600">13.5</text>
 <text x="437" y="749" fill="#c9d1d9" font-size="13" text-anchor="end">Bonsai 2 9B (ternary Q2_0, configuration unrecorded)</text>
 <rect x="451" y="736" width="235.0" height="20" rx="4" fill="#e0af68" opacity="0.85"/>
 <text x="696.0" y="750" fill="#e6edf3" font-size="12.5" font-weight="600">14.2</text>

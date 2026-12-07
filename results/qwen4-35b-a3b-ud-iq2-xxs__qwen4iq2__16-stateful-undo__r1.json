@@ -1,25 +1,25 @@
 {
-  "artifact_score": 0.0,
+  "artifact_score": 1.0,
   "checks": [
     {
       "check": "notes.md exists",
-      "detail": "missing",
-      "pass": false
+      "detail": "ok",
+      "pass": true
     },
     {
       "check": "header is the first line",
-      "detail": "missing",
-      "pass": false
+      "detail": "'# Notes'",
+      "pass": true
     },
     {
       "check": "undo honoured: alpha kept, bravo dropped, charlie appended",
-      "detail": "missing",
-      "pass": false
+      "detail": "ok",
+      "pass": true
     },
     {
       "check": "exact final content (header, alpha, charlie, trailing newline)",
-      "detail": "missing",
-      "pass": false
+      "detail": "'# Notes\\n- alpha\\n- charlie\\n'",
+      "pass": true
     }
   ],
   "config": {
@@ -32,33 +32,33 @@
   },
   "decision": {
     "context": {
-      "headroom_pct": 67.8,
+      "headroom_pct": 64.5,
       "n_ctx": 65536,
-      "peak_prompt_tokens": 21093,
+      "peak_prompt_tokens": 23238,
       "source": "llama-server /slots n_prompt_tokens, sampled"
     },
     "invalid_tool_names": [],
-    "model_seconds": 34.51,
+    "model_seconds": 100.83,
     "schema_version": 1,
-    "stream_seconds": 35.94,
+    "stream_seconds": 101.85,
     "throughput": {
       "basis": "attempt-derived: stream span minus tool execution time",
-      "compute_tokens": 3091,
-      "tokens_per_second": 89.57
+      "compute_tokens": 5270,
+      "tokens_per_second": 52.27
     },
     "tokens": {
-      "cache_read": 120239,
-      "in": 122992,
-      "out": 338,
-      "prefill": 2753
+      "cache_read": 169433,
+      "in": 172500,
+      "out": 2203,
+      "prefill": 3067
     },
-    "tool_calls": 5,
+    "tool_calls": 7,
     "tool_calls_invalid": 0,
-    "tool_seconds": 1.43,
+    "tool_seconds": 1.02,
     "tool_validity_pct": 100.0,
-    "turns": 12,
-    "turns_on_failure": 12,
-    "turns_to_success": null,
+    "turns": 16,
+    "turns_on_failure": null,
+    "turns_to_success": 16,
     "units": {
       "context_headroom": "%",
       "throughput": "tok/s",
@@ -68,40 +68,44 @@
       "wall": "s"
     },
     "vram": {
-      "baseline_card_mib": 6606,
+      "baseline_card_mib": 6825,
       "co_tenants": [
         {
           "name": ".../target/release/sentinel-ui",
           "peak_mib": 207
+        },
+        {
+          "name": ".../venv/bin/python3",
+          "peak_mib": 104
         }
       ],
       "contaminated": false,
       "gpu_exclusive_required": true,
-      "peak_card_mib": 6606,
-      "peak_server_mib": 5764,
+      "peak_card_mib": 6832,
+      "peak_server_mib": 5766,
       "source": "SENTINEL /api/status vitals.gpu, sampled"
     },
-    "wall_seconds": 37.9
+    "wall_seconds": 103.8
   },
   "exit_code": 0,
-  "finished": "2026-12-06T04:21:35.916937+00:00",
+  "finished": "2026-12-07T06:48:28.242621+00:00",
   "harness_failed": false,
-  "instrument_fingerprint": "8b6ddad683ee818416c657f4d1f33cfb808c25aac774ce76401965330a99c112",
-  "manifest_sha256": "5c2cbbe268d17b4411de3c07a576c242f6be5eaa430ec62a3b945f20cb5cc307",
+  "instrument_fingerprint": "60d14aae8b0e40350bfdec8f1ba8720e9254dbf4e8d3320a4c950bf9756e6177",
+  "manifest_sha256": "151b52f39180c6db7a71a0f5301dd2f034f2531bee5f68b40d58a27755804b11",
   "model": "Qwen4-35B-A3B-UD-IQ2_XXS",
-  "passed": 0,
+  "passed": 4,
   "repeat": 1,
-  "run_id": "agent-qwen4-iq2xxs-18task-1x-20261206",
-  "score": 0.0,
+  "run_id": "agent-qwen4-iq2xxs-18task-3x-20261207",
+  "score": 1.0,
   "score_source": "artifact",
-  "started": "2026-12-06T04:20:57.937221+00:00",
+  "started": "2026-12-07T06:46:44.412292+00:00",
   "task": "16-stateful-undo",
   "task_bundle_sha256": "9fe550deb1c0eeacd194ee82eaaaf8aa6b5af35e83e6d42978caa5cb5ff93685",
   "task_bundle_tasks": 18,
-  "tokens_in": 122992,
-  "tokens_out": 338,
-  "tool_calls": 5,
+  "tokens_in": 172500,
+  "tokens_out": 2203,
+  "tool_calls": 7,
   "total_checks": 4,
-  "turns": 12,
-  "wall_seconds": 37.9
+  "turns": 16,
+  "wall_seconds": 103.8
 }

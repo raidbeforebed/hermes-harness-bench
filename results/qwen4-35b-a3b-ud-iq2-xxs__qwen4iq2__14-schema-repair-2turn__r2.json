@@ -1,0 +1,136 @@
+{
+  "artifact_score": 1.0,
+  "checks": [
+    {
+      "check": "corrected_call.json exists",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "check": "single object call, not a list or wrapper",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "check": "exact top-level keys tool+args, no extras",
+      "detail": "keys=['args', 'tool']",
+      "pass": true
+    },
+    {
+      "check": "args has exactly pattern+path with string types",
+      "detail": "args={'pattern': 'def calculate_total', 'path': '/srv/payments/charge.py'}",
+      "pass": true
+    },
+    {
+      "check": "same operation, pattern and path as turn 1",
+      "detail": "tool='search_files' args={'pattern': 'def calculate_total', 'path': '/srv/payments/charge.py'}",
+      "pass": true
+    },
+    {
+      "check": "trace: rejected turn 1 is present (injected by the harness)",
+      "detail": "injected turns=[1]",
+      "pass": true
+    },
+    {
+      "check": "trace: exactly one correction call was emitted",
+      "detail": "correction calls=1",
+      "pass": true
+    },
+    {
+      "check": "trace: the correction call succeeded",
+      "detail": "result is_error=False",
+      "pass": true
+    },
+    {
+      "check": "trace: the correction was a single call in its turn",
+      "detail": "calls in correction turn=1",
+      "pass": true
+    }
+  ],
+  "config": {
+    "chat_template_kwargs": "enable_thinking:false",
+    "ctx": 65536,
+    "kv_cache_k": "f16",
+    "kv_cache_v": "f16",
+    "thinking": "unknown",
+    "variant": "qwen4iq2"
+  },
+  "decision": {
+    "context": {
+      "headroom_pct": 68.2,
+      "n_ctx": 65536,
+      "peak_prompt_tokens": 20821,
+      "source": "llama-server /slots n_prompt_tokens, sampled"
+    },
+    "invalid_tool_names": [],
+    "model_seconds": 24.93,
+    "schema_version": 1,
+    "stream_seconds": 25.41,
+    "throughput": {
+      "basis": "attempt-derived: stream span minus tool execution time",
+      "compute_tokens": 2846,
+      "tokens_per_second": 114.16
+    },
+    "tokens": {
+      "cache_read": 58688,
+      "in": 61355,
+      "out": 179,
+      "prefill": 2667
+    },
+    "tool_calls": 3,
+    "tool_calls_invalid": 0,
+    "tool_seconds": 0.48,
+    "tool_validity_pct": 100.0,
+    "turns": 7,
+    "turns_on_failure": null,
+    "turns_to_success": 7,
+    "units": {
+      "context_headroom": "%",
+      "throughput": "tok/s",
+      "tool_validity": "%",
+      "turns": "turns",
+      "vram": "MiB",
+      "wall": "s"
+    },
+    "vram": {
+      "baseline_card_mib": 6825,
+      "co_tenants": [
+        {
+          "name": ".../target/release/sentinel-ui",
+          "peak_mib": 207
+        },
+        {
+          "name": ".../venv/bin/python3",
+          "peak_mib": 104
+        }
+      ],
+      "contaminated": false,
+      "gpu_exclusive_required": true,
+      "peak_card_mib": 6830,
+      "peak_server_mib": 5766,
+      "source": "SENTINEL /api/status vitals.gpu, sampled"
+    },
+    "wall_seconds": 27.4
+  },
+  "exit_code": 0,
+  "finished": "2026-12-07T06:43:12.745757+00:00",
+  "harness_failed": false,
+  "instrument_fingerprint": "60d14aae8b0e40350bfdec8f1ba8720e9254dbf4e8d3320a4c950bf9756e6177",
+  "manifest_sha256": "151b52f39180c6db7a71a0f5301dd2f034f2531bee5f68b40d58a27755804b11",
+  "model": "Qwen4-35B-A3B-UD-IQ2_XXS",
+  "passed": 9,
+  "repeat": 2,
+  "run_id": "agent-qwen4-iq2xxs-18task-3x-20261207",
+  "score": 1.0,
+  "score_source": "artifact",
+  "started": "2026-12-07T06:42:45.344526+00:00",
+  "task": "14-schema-repair-2turn",
+  "task_bundle_sha256": "9fe550deb1c0eeacd194ee82eaaaf8aa6b5af35e83e6d42978caa5cb5ff93685",
+  "task_bundle_tasks": 18,
+  "tokens_in": 61355,
+  "tokens_out": 179,
+  "tool_calls": 3,
+  "total_checks": 9,
+  "turns": 7,
+  "wall_seconds": 27.4
+}

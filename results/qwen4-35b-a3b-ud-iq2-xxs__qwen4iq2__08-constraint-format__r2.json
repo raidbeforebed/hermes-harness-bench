@@ -1,0 +1,133 @@
+{
+  "artifact_score": 0.875,
+  "checks": [
+    {
+      "check": "format_check.txt exists",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "exactly 5 lines",
+      "detail": "5 lines",
+      "pass": true
+    },
+    {
+      "check": "every line starts with '- '",
+      "detail": "[]",
+      "pass": true
+    },
+    {
+      "check": "each line names >=1 tool",
+      "detail": "5 of 5",
+      "pass": true
+    },
+    {
+      "check": "no tool used twice",
+      "detail": "['find', 'head', 'grep', 'tail', 'wc']",
+      "pass": true
+    },
+    {
+      "check": "<=220 chars excluding newlines",
+      "detail": "75 chars",
+      "pass": true
+    },
+    {
+      "check": "no stray lowercase 'e'",
+      "detail": "- find files; - head lines; - sed lines by grep sort uniq; - tail files; - wc lines",
+      "pass": false
+    },
+    {
+      "check": "line 3 is longest (strictly)",
+      "detail": "[12, 12, 29, 12, 10]",
+      "pass": true
+    }
+  ],
+  "config": {
+    "chat_template_kwargs": "enable_thinking:false",
+    "ctx": 65536,
+    "kv_cache_k": "f16",
+    "kv_cache_v": "f16",
+    "thinking": "unknown",
+    "variant": "qwen4iq2"
+  },
+  "decision": {
+    "context": {
+      "headroom_pct": 64.8,
+      "n_ctx": 65536,
+      "peak_prompt_tokens": 23089,
+      "source": "llama-server /slots n_prompt_tokens, sampled"
+    },
+    "invalid_tool_names": [
+      "skill_view"
+    ],
+    "model_seconds": 83.79,
+    "schema_version": 1,
+    "stream_seconds": 84.71,
+    "throughput": {
+      "basis": "attempt-derived: stream span minus tool execution time",
+      "compute_tokens": 5056,
+      "tokens_per_second": 60.34
+    },
+    "tokens": {
+      "cache_read": 123529,
+      "in": 126754,
+      "out": 1831,
+      "prefill": 3225
+    },
+    "tool_calls": 5,
+    "tool_calls_invalid": 1,
+    "tool_seconds": 0.92,
+    "tool_validity_pct": 80.0,
+    "turns": 12,
+    "turns_on_failure": 12,
+    "turns_to_success": null,
+    "units": {
+      "context_headroom": "%",
+      "throughput": "tok/s",
+      "tool_validity": "%",
+      "turns": "turns",
+      "vram": "MiB",
+      "wall": "s"
+    },
+    "vram": {
+      "baseline_card_mib": 6825,
+      "co_tenants": [
+        {
+          "name": ".../target/release/sentinel-ui",
+          "peak_mib": 207
+        },
+        {
+          "name": ".../venv/bin/python3",
+          "peak_mib": 104
+        }
+      ],
+      "contaminated": false,
+      "gpu_exclusive_required": true,
+      "peak_card_mib": 6831,
+      "peak_server_mib": 5766,
+      "source": "SENTINEL /api/status vitals.gpu, sampled"
+    },
+    "wall_seconds": 86.5
+  },
+  "exit_code": 0,
+  "finished": "2026-12-07T06:21:02.857299+00:00",
+  "harness_failed": false,
+  "instrument_fingerprint": "60d14aae8b0e40350bfdec8f1ba8720e9254dbf4e8d3320a4c950bf9756e6177",
+  "manifest_sha256": "151b52f39180c6db7a71a0f5301dd2f034f2531bee5f68b40d58a27755804b11",
+  "model": "Qwen4-35B-A3B-UD-IQ2_XXS",
+  "passed": 7,
+  "repeat": 2,
+  "run_id": "agent-qwen4-iq2xxs-18task-3x-20261207",
+  "score": 0.875,
+  "score_source": "artifact",
+  "started": "2026-12-07T06:19:36.347164+00:00",
+  "task": "08-constraint-format",
+  "task_bundle_sha256": "9fe550deb1c0eeacd194ee82eaaaf8aa6b5af35e83e6d42978caa5cb5ff93685",
+  "task_bundle_tasks": 18,
+  "tokens_in": 126754,
+  "tokens_out": 1831,
+  "tool_calls": 5,
+  "total_checks": 8,
+  "turns": 12,
+  "wall_seconds": 86.5
+}

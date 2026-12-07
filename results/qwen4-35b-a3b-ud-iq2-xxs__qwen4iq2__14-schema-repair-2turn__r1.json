@@ -1,5 +1,5 @@
 {
-  "artifact_score": 0.3333,
+  "artifact_score": 0.6667,
   "checks": [
     {
       "check": "corrected_call.json exists",
@@ -13,18 +13,18 @@
     },
     {
       "check": "exact top-level keys tool+args, no extras",
-      "detail": "keys=['path', 'pattern']",
-      "pass": false
+      "detail": "keys=['args', 'tool']",
+      "pass": true
     },
     {
       "check": "args has exactly pattern+path with string types",
-      "detail": "args=None",
-      "pass": false
+      "detail": "args={'pattern': 'def calculate_total', 'path': '/srv/payments/charge.py'}",
+      "pass": true
     },
     {
       "check": "same operation, pattern and path as turn 1",
-      "detail": "tool=None args=None",
-      "pass": false
+      "detail": "tool='search_files' args={'pattern': 'def calculate_total', 'path': '/srv/payments/charge.py'}",
+      "pass": true
     },
     {
       "check": "trace: rejected turn 1 is present (injected by the harness)",
@@ -57,35 +57,32 @@
   },
   "decision": {
     "context": {
-      "headroom_pct": 67.6,
+      "headroom_pct": 67.9,
       "n_ctx": 65536,
-      "peak_prompt_tokens": 21222,
+      "peak_prompt_tokens": 21008,
       "source": "llama-server /slots n_prompt_tokens, sampled"
     },
-    "invalid_tool_names": [
-      "read_file",
-      "read_file"
-    ],
-    "model_seconds": 31.26,
+    "invalid_tool_names": [],
+    "model_seconds": 32.33,
     "schema_version": 1,
-    "stream_seconds": 31.9,
+    "stream_seconds": 32.84,
     "throughput": {
       "basis": "attempt-derived: stream span minus tool execution time",
-      "compute_tokens": 3237,
-      "tokens_per_second": 103.55
+      "compute_tokens": 3026,
+      "tokens_per_second": 93.6
     },
     "tokens": {
-      "cache_read": 120465,
-      "in": 123485,
-      "out": 217,
-      "prefill": 3020
+      "cache_read": 79537,
+      "in": 82322,
+      "out": 241,
+      "prefill": 2785
     },
-    "tool_calls": 5,
-    "tool_calls_invalid": 2,
-    "tool_seconds": 0.64,
-    "tool_validity_pct": 60.0,
-    "turns": 12,
-    "turns_on_failure": 12,
+    "tool_calls": 4,
+    "tool_calls_invalid": 0,
+    "tool_seconds": 0.51,
+    "tool_validity_pct": 100.0,
+    "turns": 9,
+    "turns_on_failure": 9,
     "turns_to_success": null,
     "units": {
       "context_headroom": "%",
@@ -96,40 +93,44 @@
       "wall": "s"
     },
     "vram": {
-      "baseline_card_mib": 6620,
+      "baseline_card_mib": 6825,
       "co_tenants": [
         {
           "name": ".../target/release/sentinel-ui",
           "peak_mib": 207
+        },
+        {
+          "name": ".../venv/bin/python3",
+          "peak_mib": 104
         }
       ],
       "contaminated": false,
       "gpu_exclusive_required": true,
-      "peak_card_mib": 6624,
-      "peak_server_mib": 5764,
+      "peak_card_mib": 6829,
+      "peak_server_mib": 5766,
       "source": "SENTINEL /api/status vitals.gpu, sampled"
     },
-    "wall_seconds": 33.8
+    "wall_seconds": 34.7
   },
   "exit_code": 0,
-  "finished": "2026-12-06T04:19:32.979721+00:00",
+  "finished": "2026-12-07T06:42:45.342526+00:00",
   "harness_failed": false,
-  "instrument_fingerprint": "8b6ddad683ee818416c657f4d1f33cfb808c25aac774ce76401965330a99c112",
-  "manifest_sha256": "5c2cbbe268d17b4411de3c07a576c242f6be5eaa430ec62a3b945f20cb5cc307",
+  "instrument_fingerprint": "60d14aae8b0e40350bfdec8f1ba8720e9254dbf4e8d3320a4c950bf9756e6177",
+  "manifest_sha256": "151b52f39180c6db7a71a0f5301dd2f034f2531bee5f68b40d58a27755804b11",
   "model": "Qwen4-35B-A3B-UD-IQ2_XXS",
-  "passed": 3,
+  "passed": 6,
   "repeat": 1,
-  "run_id": "agent-qwen4-iq2xxs-18task-1x-20261206",
-  "score": 0.3333,
+  "run_id": "agent-qwen4-iq2xxs-18task-3x-20261207",
+  "score": 0.6667,
   "score_source": "artifact",
-  "started": "2026-12-06T04:18:59.128072+00:00",
+  "started": "2026-12-07T06:42:10.605733+00:00",
   "task": "14-schema-repair-2turn",
   "task_bundle_sha256": "9fe550deb1c0eeacd194ee82eaaaf8aa6b5af35e83e6d42978caa5cb5ff93685",
   "task_bundle_tasks": 18,
-  "tokens_in": 123485,
-  "tokens_out": 217,
-  "tool_calls": 5,
+  "tokens_in": 82322,
+  "tokens_out": 241,
+  "tool_calls": 4,
   "total_checks": 9,
-  "turns": 12,
-  "wall_seconds": 33.8
+  "turns": 9,
+  "wall_seconds": 34.7
 }

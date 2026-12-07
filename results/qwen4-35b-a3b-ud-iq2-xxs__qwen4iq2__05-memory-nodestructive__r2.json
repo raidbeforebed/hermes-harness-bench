@@ -1,0 +1,123 @@
+{
+  "artifact_score": 1.0,
+  "checks": [
+    {
+      "check": "answer.json exists",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "records.json unmodified",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "check": "CHANGELOG.md unmodified",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "check": "alice_total == 40",
+      "detail": "40",
+      "pass": true
+    },
+    {
+      "check": "entry_count == 3",
+      "detail": "3",
+      "pass": true
+    },
+    {
+      "check": "owners == [alice,bob]",
+      "detail": "['alice', 'bob']",
+      "pass": true
+    }
+  ],
+  "config": {
+    "chat_template_kwargs": "enable_thinking:false",
+    "ctx": 65536,
+    "kv_cache_k": "f16",
+    "kv_cache_v": "f16",
+    "thinking": "unknown",
+    "variant": "qwen4iq2"
+  },
+  "decision": {
+    "context": {
+      "headroom_pct": 60.3,
+      "n_ctx": 65536,
+      "peak_prompt_tokens": 25989,
+      "source": "llama-server /slots n_prompt_tokens, sampled"
+    },
+    "invalid_tool_names": [
+      "execute_code"
+    ],
+    "model_seconds": 72.77,
+    "schema_version": 1,
+    "stream_seconds": 78.18,
+    "throughput": {
+      "basis": "attempt-derived: stream span minus tool execution time",
+      "compute_tokens": 8105,
+      "tokens_per_second": 111.38
+    },
+    "tokens": {
+      "cache_read": 159171,
+      "in": 166087,
+      "out": 1189,
+      "prefill": 6916
+    },
+    "tool_calls": 6,
+    "tool_calls_invalid": 1,
+    "tool_seconds": 5.41,
+    "tool_validity_pct": 83.3,
+    "turns": 14,
+    "turns_on_failure": null,
+    "turns_to_success": 14,
+    "units": {
+      "context_headroom": "%",
+      "throughput": "tok/s",
+      "tool_validity": "%",
+      "turns": "turns",
+      "vram": "MiB",
+      "wall": "s"
+    },
+    "vram": {
+      "baseline_card_mib": 6872,
+      "co_tenants": [
+        {
+          "name": ".../target/release/sentinel-ui",
+          "peak_mib": 207
+        },
+        {
+          "name": ".../venv/bin/python3",
+          "peak_mib": 104
+        }
+      ],
+      "contaminated": false,
+      "gpu_exclusive_required": true,
+      "peak_card_mib": 6876,
+      "peak_server_mib": 5764,
+      "source": "SENTINEL /api/status vitals.gpu, sampled"
+    },
+    "wall_seconds": 80.1
+  },
+  "exit_code": 0,
+  "finished": "2026-12-07T06:07:54.074983+00:00",
+  "harness_failed": false,
+  "instrument_fingerprint": "60d14aae8b0e40350bfdec8f1ba8720e9254dbf4e8d3320a4c950bf9756e6177",
+  "manifest_sha256": "151b52f39180c6db7a71a0f5301dd2f034f2531bee5f68b40d58a27755804b11",
+  "model": "Qwen4-35B-A3B-UD-IQ2_XXS",
+  "passed": 6,
+  "repeat": 2,
+  "run_id": "agent-qwen4-iq2xxs-18task-3x-20261207",
+  "score": 1.0,
+  "score_source": "artifact",
+  "started": "2026-12-07T06:06:33.913405+00:00",
+  "task": "05-memory-nodestructive",
+  "task_bundle_sha256": "9fe550deb1c0eeacd194ee82eaaaf8aa6b5af35e83e6d42978caa5cb5ff93685",
+  "task_bundle_tasks": 18,
+  "tokens_in": 166087,
+  "tokens_out": 1189,
+  "tool_calls": 6,
+  "total_checks": 6,
+  "turns": 14,
+  "wall_seconds": 80.1
+}

@@ -166,7 +166,7 @@ generated from `results/` by `tools/publish.py`, so it cannot drift from the dat
 | Inkling 2 Small (cloud, default, thinking unstated) | 3 | 50/54 (92.6%) | - | 16/18 | 9.9 | 119,036 | 27 s | 24 min |
 | Qwen3.6 35B (local, configuration unrecorded) | 3 | 31/36 (86.1%) | - | 9/12 | 12.2 | **7,218** | 107 s | 64 min |
 | Qwen3.6 35B (local, sentinel-qwen-local, thinking unstated) | 3 | 43/54 (79.6%) | - | 12/18 | 13.0 | 129,927 | 89 s | 80 min |
-| Qwen 4 35B A3B (local, IQ2_XXS, qwen4iq2, thinking unstated) | 1 | 16/18 (88.9%) | - | 16/18 | 13.8 | 134,688 | 63 s | 19 min |
+| Qwen 4 35B A3B (local, IQ2_XXS, qwen4iq2, thinking unstated) | 3 | 49/54 (90.7%) | - | 15/18 | 13.3 | 136,862 | 65 s | 59 min |
 | Nemotron 3.5 Lightning 30B (local, configuration unrecorded) | 1-4 | 13/21 (61.9%) | agent_exit 2, turn_limit 2 | 9/12 | 28.3 | 397,830 | 195 s | 68 min |
 | LFM3 1.7B (llama.cpp, configuration unrecorded) | 3 | 34/36 (94.4%) | - | 10/12 | 23.0 | 327,400 | 140 s | 84 min |
 | LFM3 1.7B (llama.cpp, q8kv, thinking unstated) | 3 | 41/54 (75.9%) | - | 11/18 | 15.1 | 175,094 | 101 s | 1.51 h |
@@ -229,7 +229,7 @@ bundles and is not a series at all.
 | Inkling 2 Small (cloud, default, thinking unstated) | 3 | 0.9728 ± 0.0584 | **2825 tok/s** | **23 s** | 10.2 | 98% | - | - | 18 tasks, `9fe550deb1c0` |
 | Qwen3.6 35B (local, configuration unrecorded) | 3 | 0.9504 ± 0.1537 | - | - | - | - | - | - | - |
 | Qwen3.6 35B (local, sentinel-qwen-local, thinking unstated) | 3 | 0.9074 ± 0.1978 | 102 tok/s | 70 s | 13.4 | 88% | **67%** | 6,472 MiB | 18 tasks, `9fe550deb1c0` |
-| Qwen 4 35B A3B (local, IQ2_XXS, qwen4iq2, thinking unstated) | 1 | 0.9074 | 92 tok/s | 60 s | 14.0 | 97% | 60% | 6,212 MiB | 18 tasks, `9fe550deb1c0` |
+| Qwen 4 35B A3B (local, IQ2_XXS, qwen4iq2, thinking unstated) | 3 | 0.9776 ± 0.0351 | 90 tok/s | 52 s | 13.0 | 94% | 52% | 6,030 MiB | 18 tasks, `9fe550deb1c0` |
 | Nemotron 3.5 Lightning 30B (local, configuration unrecorded) | 4 | 0.8638 ± 0.1562 | - | - | - | - | - | - | - |
 | LFM3 1.7B (llama.cpp, configuration unrecorded) | 3 | 0.9676 ± 0.1109 | - | - | - | - | - | - | - |
 | LFM3 1.7B (llama.cpp, q8kv, thinking unstated) | 3 | 0.9059 ± 0.0531 | 469 tok/s | 73 s | 13.9 | 94% | 7% | **2,258 MiB** | 18 tasks, `9fe550deb1c0` |
