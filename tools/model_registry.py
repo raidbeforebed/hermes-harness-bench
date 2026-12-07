@@ -108,6 +108,64 @@ COLOUR = {
 }
 FALLBACK_COLOUR = "#888888"
 
+# Where a row runs. The results table is one list of twenty-seven rows, which buries a local
+# model among cloud routes and makes "what can this card do" a scan rather than a read. The
+# publisher splits both tables on this field, so it is declared here beside the label rather
+# than inferred from a name at render time. A model with no entry falls back to the shape of
+# its id, and tests/test_publish.py fails until the entry exists.
+KIND = {
+    # cloud routes: API endpoints, not this machine
+    "deepseek-v4.1-flash:1017": "cloud",
+    "glm-5.3-flash:cloud": "cloud",
+    "minimax-m3.1-flash:cloud": "cloud",
+    "ornith/ornith-1.5-122b:free": "cloud",
+    "poolside/laguna-s-2.1:free": "cloud",
+    "poolside/laguna-xs-2.1:free": "cloud",
+    "poolside/laguna-s-2.1": "cloud",
+    "poolside/laguna-xs-2.1": "cloud",
+    "qwen/qwen4-max:free": "cloud",
+    "meituan/longcat-2.5:free": "cloud",
+    "tencent/hy4-flash:free": "cloud",
+    "beam:cloud": "cloud",
+    "gemma4:cloud": "cloud",
+    "inkling-2-small:cloud": "cloud",
+    # local weights served from this machine
+    "gemma-4-26B-A4B-qat-q4_0.gguf": "local",
+    "Qwen3.6-35B-A3B-UD-Q4_K_M": "local",
+    "/home/chris/models/Qwen3.6-35B-A3B-MTP/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf": "local",
+    "Qwen4-35B-A3B-UD-IQ2_XXS": "local",
+    "nemotron-3.5-lightning-30b-a3b": "local",
+    "Groot-19B-A3B-261023": "local",
+    "LFM2.5-24B-A2B": "local",
+    "lfm3-64k": "local",
+    "/home/chris/Agent_Fast/qwen36-drafters/LFM3-1.7B-Q4_K_M.gguf": "local",
+    "LFM3-1.7B-Q4_K_M.gguf": "local",
+    "/home/chris/Agent_Fast/qwen36-drafters/Ornith-1.5-9B-Q4_K_M.gguf": "local",
+    "Ornith-1.5-9B-Q4_K_M.gguf": "local",
+    "/home/chris/Agent_Fast/qwen36-drafters/Ternary-Bonsai-2-9B-Q2_0.gguf": "local",
+    "/home/chris/Agent_Fast/qwen36-drafters/GLM-4.7-Flash-Q4_K.gguf": "local",
+    "/home/chris/Agent_Fast/qwen36-drafters/Logics-MLLM_Logics-SWE-Qwen3.6-35B-A3B-Q3_K_S.gguf": "local",
+    "ornith9b-64k": "local",
+}
+
+KIND_TITLES = {
+    "cloud": "Cloud models (API routes)",
+    "local": "Local models (served on this machine)",
+}
+KIND_NOTE = {
+    "cloud": "Hosted endpoints. Throughput and wall time include the network and the provider's queue.",
+    "local": "GGUF weights on the 8 GB card. Throughput is tokens over wall time, prompt reprocessing included.",
+}
+
+
+def kind(model: str) -> str:
+    """'local' or 'cloud' for a model id, from the registry, with an id-shape fallback."""
+    if model in KIND:
+        return KIND[model]
+    if model.startswith("/") or model.endswith(".gguf"):
+        return "local"
+    return "cloud"
+
 # Table and legend order: perfect-scoring models first, then the rest.
 ORDER = [
     "deepseek-v4.1-flash:1017",

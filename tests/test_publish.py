@@ -139,7 +139,9 @@ def readme_table_rows() -> list[str]:
     block = text.split(START, 1)[1].split(END, 1)[0]
     rows = [ln for ln in block.splitlines() if ln.startswith("|")]
     rows = [r for r in rows if not set(r) <= set("|- ")]
-    return rows[1:] if rows else []      # drop the header row
+    # Both tables (cloud, then local) carry their own header row; neither is a data row.
+    rows = [r for r in rows if not r.startswith("| Model |")]
+    return rows
 
 
 def main() -> int:
@@ -150,15 +152,20 @@ def main() -> int:
           f"{len(glob.glob(str(RESULTS / '*.json')))} records")
 
     # 1. display registry coverage
-    print("\nREGISTRY  every model in results/ must have a display name and colour")
+    print("\nREGISTRY  every model in results/ must have a display name, colour and a kind")
     for m in models:
         named = m in registry.LABEL
         coloured = m in registry.COLOUR
-        ok = named and coloured
+        kinded = registry.kind(m) in ("local", "cloud")
+        ok = named and coloured and kinded
         failures += 0 if ok else 1
-        print(f"  {'ok  ' if ok else 'FAIL'} {m:40} {registry.base_label(m)}")
+        print(f"  {'ok  ' if ok else 'FAIL'} {m:40} {registry.base_label(m)} [{registry.kind(m)}]")
         if not ok:
-            print(f"        add it to {TOOLS / 'model_registry.py'}")
+            print(f"        add it to {TOOLS / 'model_registry.py'} (LABEL, COLOUR and KIND)")
+
+    by_kind = {k: sum(1 for r in rows if registry.kind(r["model"]) == k)
+               for k in ("cloud", "local")}
+    print(f"  cloud {by_kind['cloud']} row(s), local {by_kind['local']} row(s)")
 
     # 2. labels: every row says which configuration it was measured under
     print("\nCONFIG  every published row is labelled with its configuration")
@@ -381,7 +388,8 @@ def main() -> int:
         block = text.split(DECISION_START, 1)[1].split(DECISION_END, 1)[0]
         lines = [ln for ln in block.splitlines() if ln.startswith("|")]
         lines = [ln for ln in lines if not set(ln) <= set("|- ")]
-        decision_rows = lines[1:] if lines else []
+        # Two sub-tables, each with its own header; neither header is a data row.
+        decision_rows = [ln for ln in lines if not ln.startswith("| Model |")]
         ok = len(decision_rows) == len(rows)
         failures += 0 if ok else 1
         print(f"  {'ok  ' if ok else 'FAIL'} decision table has {len(decision_rows)} rows "

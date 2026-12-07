@@ -159,12 +159,7 @@ def table_from_results() -> str:
     def bold(val, bestval, text):
         return f"**{text}**" if val is not None and bestval is not None and abs(val - bestval) < 1e-9 else text
 
-    out = [
-        START,
-        "| Model | Repeats | Runs passed | Faults | Tasks all-pass | Mean turns | Mean tokens | Mean wall | Total |",
-        "|---|---|---|---|---|---|---|---|---|",
-    ]
-    for r in rows:
+    def render_row(r) -> str:
         share = 100 * r["passed"] / r["n"]
         pct = (f"{r['passed']}/{r['n']} ({share:.0f}%)" if share == 100
                else f"{r['passed']}/{r['n']} ({share:.1f}%)") if r["n"] else "-"
@@ -176,9 +171,22 @@ def table_from_results() -> str:
         total = fmt_duration(r["total"]) if r["total"] else "-"
         fault_txt = (", ".join(f"{k} {v}" for k, v in sorted(r["faults"].items()))
                      if r["faults"] else "-")
-        out.append(f"| {r['label']} | {r['repeats']} | {pct} | {fault_txt} "
-                   f"| {r['stable']}/{r['tasks']} "
-                   f"| {turns} | {toks} | {wall} | {total} |")
+        return (f"| {r['label']} | {r['repeats']} | {pct} | {fault_txt} "
+                f"| {r['stable']}/{r['tasks']} "
+                f"| {turns} | {toks} | {wall} | {total} |")
+
+    header = ("| Model | Repeats | Runs passed | Faults | Tasks all-pass | Mean turns "
+              "| Mean tokens | Mean wall | Total |")
+    rule = "|---|---|---|---|---|---|---|---|---|"
+
+    out = [START]
+    for k in ("cloud", "local"):
+        group = [r for r in rows if registry.kind(r["model"]) == k]
+        if not group:
+            continue
+        out += ["", f"### {registry.KIND_TITLES[k]}", "", f"_{registry.KIND_NOTE[k]}_", "",
+                header, rule]
+        out += [render_row(r) for r in group]
     out.append(END)
     return "\n".join(out)
 
@@ -302,14 +310,7 @@ def decision_table_from_results() -> str:
             return "-"
         return f"**{text}**" if top[key] is not None and abs(val - top[key]) < 1e-9 else text
 
-    out = [
-        DECISION_START,
-        "| Model | Repeats | Mean score (95% CI) | Throughput | Wall p50 "
-        "| Turns to success | Tool calls valid (mean per attempt) | Context headroom "
-        "| Peak VRAM | Task bundle |",
-        "|---|---|---|---|---|---|---|---|---|---|",
-    ]
-    for r in rows:
+    def render_row(r) -> str:
         score = f"{r['mean']:.4f}" + (f" ± {r['half']:.4f}" if r["half"] is not None else "")
         if len(r["bundles"]) > 1:
             bundle = f"**MIXED ({len(r['bundles'])} bundles)**"
@@ -325,8 +326,22 @@ def decision_table_from_results() -> str:
         tv = cell(r["tv"], "tv", f"{r['tv']:.0f}%") if r["tv"] else "-"
         head = cell(r["head"], "head", f"{r['head']:.0f}%") if r["head"] else "-"
         vram = cell(r["vram"], "vram", f"{r['vram']:,.0f} MiB") if r["vram"] else "-"
-        out.append(f"| {r['label']} | {r['repeats']} | {score} | {tps} | {wall} "
-                   f"| {t2s} | {tv} | {head} | {vram} | {bundle} |")
+        return (f"| {r['label']} | {r['repeats']} | {score} | {tps} | {wall} "
+                f"| {t2s} | {tv} | {head} | {vram} | {bundle} |")
+
+    header = ("| Model | Repeats | Mean score (95% CI) | Throughput | Wall p50 "
+              "| Turns to success | Tool calls valid (mean per attempt) | Context headroom "
+              "| Peak VRAM | Task bundle |")
+    rule = "|---|---|---|---|---|---|---|---|---|---|"
+
+    out = [DECISION_START]
+    for k in ("cloud", "local"):
+        group = [r for r in rows if registry.kind(r["model"]) == k]
+        if not group:
+            continue
+        out += ["", f"### {registry.KIND_TITLES[k]}", "", f"_{registry.KIND_NOTE[k]}_", "",
+                header, rule]
+        out += [render_row(r) for r in group]
     out.append(DECISION_END)
     return "\n".join(out)
 

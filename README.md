@@ -145,10 +145,26 @@ python bin/hbench.py run --model <alias> --provider qwen-local --tasks all
 ## Results as published
 
 Every model below was run on the same eighteen frozen tasks with the same graders. Raw
-per-task records are in `results/`, one file per task per repeat. This table is
-generated from `results/` by `tools/publish.py`, so it cannot drift from the data.
+per-task records are in `results/`, one file per task per repeat. Both tables are generated
+from `results/` by `tools/publish.py`, so they cannot drift from the data.
+
+Rows are grouped by **where the model runs**. Cloud rows are API routes; local rows are GGUF
+weights on the benchmark machine's 8 GB card. The split is declared per model in
+`tools/model_registry.py` (`KIND`), so a row cannot drift from one table to the other, and
+`tests/test_publish.py` fails if a model has no kind. The two groups are not different
+instruments: both were measured on the same frozen bundle, and a task-bundle hash of
+`9fe550deb1c0` on both means their scores are directly comparable. What differs is the
+cost model and the throughput, which is why the decision table repeats the split.
+
+The Qwen 4 local row has its own write-up below, with the flags, the MTP measurement and the
+64K-against-98K distinction: [Qwen 4 35B A3B (IQ2_XXS)](#qwen-4-35b-a3b-iq2_xxs-09776-within-a-point-of-the-free-cloud-rows).
 
 <!-- RESULTS:START -->
+
+### Cloud models (API routes)
+
+_Hosted endpoints. Throughput and wall time include the network and the provider's queue._
+
 | Model | Repeats | Runs passed | Faults | Tasks all-pass | Mean turns | Mean tokens | Mean wall | Total |
 |---|---|---|---|---|---|---|---|---|
 | DeepSeek V4.1 Flash (configuration unrecorded) | 3 | **36/36 (100%)** | - | 12/12 | 11.9 | 24,275 | 34 s | 21 min |
@@ -164,6 +180,13 @@ generated from `results/` by `tools/publish.py`, so it cannot drift from the dat
 | Beam (default, thinking unstated) | 3 | 50/54 (92.6%) | - | 16/18 | 11.9 | 111,761 | 24 s | 22 min |
 | Gemma 4 (cloud, configuration unrecorded) | 3 | 32/36 (88.9%) | - | 10/12 | 12.4 | 137,578 | **18 s** | 11 min |
 | Inkling 2 Small (cloud, default, thinking unstated) | 3 | 50/54 (92.6%) | - | 16/18 | 9.9 | 119,036 | 27 s | 24 min |
+
+### Local models (served on this machine)
+
+_GGUF weights on the 8 GB card. Throughput is tokens over wall time, prompt reprocessing included._
+
+| Model | Repeats | Runs passed | Faults | Tasks all-pass | Mean turns | Mean tokens | Mean wall | Total |
+|---|---|---|---|---|---|---|---|---|
 | Qwen3.6 35B (local, configuration unrecorded) | 3 | 31/36 (86.1%) | - | 9/12 | 12.2 | **7,218** | 107 s | 64 min |
 | Qwen3.6 35B (local, sentinel-qwen-local, thinking unstated) | 3 | 43/54 (79.6%) | - | 12/18 | 13.0 | 129,927 | 89 s | 80 min |
 | Qwen 4 35B A3B (local, IQ2_XXS, qwen4iq2, thinking unstated) | 3 | 49/54 (90.7%) | - | 15/18 | 13.3 | 136,862 | 65 s | 59 min |
@@ -212,6 +235,11 @@ A row with no hash cannot be paired with one that has it, and a row reading MIXE
 bundles and is not a series at all.
 
 <!-- DECISION:START -->
+
+### Cloud models (API routes)
+
+_Hosted endpoints. Throughput and wall time include the network and the provider's queue._
+
 | Model | Repeats | Mean score (95% CI) | Throughput | Wall p50 | Turns to success | Tool calls valid (mean per attempt) | Context headroom | Peak VRAM | Task bundle |
 |---|---|---|---|---|---|---|---|---|---|
 | DeepSeek V4.1 Flash (configuration unrecorded) | 3 | 1.0000 ± 0.0000 | - | - | - | - | - | - | - |
@@ -227,6 +255,13 @@ bundles and is not a series at all.
 | Beam (default, thinking unstated) | 3 | 0.9802 ± 0.0425 | 1007 tok/s | 24 s | 11.7 | 95% | - | - | 18 tasks, `9fe550deb1c0` |
 | Gemma 4 (cloud, configuration unrecorded) | 3 | 0.9821 ± 0.0171 | - | - | - | - | - | - | - |
 | Inkling 2 Small (cloud, default, thinking unstated) | 3 | 0.9728 ± 0.0584 | **2825 tok/s** | **23 s** | 10.2 | 98% | - | - | 18 tasks, `9fe550deb1c0` |
+
+### Local models (served on this machine)
+
+_GGUF weights on the 8 GB card. Throughput is tokens over wall time, prompt reprocessing included._
+
+| Model | Repeats | Mean score (95% CI) | Throughput | Wall p50 | Turns to success | Tool calls valid (mean per attempt) | Context headroom | Peak VRAM | Task bundle |
+|---|---|---|---|---|---|---|---|---|---|
 | Qwen3.6 35B (local, configuration unrecorded) | 3 | 0.9504 ± 0.1537 | - | - | - | - | - | - | - |
 | Qwen3.6 35B (local, sentinel-qwen-local, thinking unstated) | 3 | 0.9074 ± 0.1978 | 102 tok/s | 70 s | 13.4 | 88% | **67%** | 6,472 MiB | 18 tasks, `9fe550deb1c0` |
 | Qwen 4 35B A3B (local, IQ2_XXS, qwen4iq2, thinking unstated) | 3 | 0.9776 ± 0.0351 | 90 tok/s | 52 s | 13.0 | 94% | 52% | 6,030 MiB | 18 tasks, `9fe550deb1c0` |
@@ -545,6 +580,43 @@ one time in three, so any single run either overstates or understates it.
 One local run took **70 turns and 464 seconds** and still passed. Under the default
 budget it would have been killed and misreported as a failure. That is why
 `--budget-scale` exists, and why turn limits are deliberately not scaled with it.
+
+### Qwen 4 35B A3B (IQ2_XXS): 0.9776, within a point of the free cloud rows
+
+Full hardware, launch flags and throughput: [reference-hardware.md](docs/reference-hardware.md).
+Model: Qwen 4 35B A3B, `UD-IQ2_XXS` from unsloth, served by `llama-server` build
+`b12969-74e7f4465` on the same GTX 1070 Ti, with 41 MoE layers on the CPU and MTP on.
+
+Three repeats, 54 attempts: **0.9776 ± 0.0351**, 49 of 54 perfect, 15 of 18 tasks all-pass,
+90 tok/s and 52 seconds mean wall. For scale, Qwen 4 Max (free) reads 0.9877 and Hunyuan 4
+Flash (free) 0.9864 on the same bundle, so the local row is about a point behind two cloud
+routes and costs nothing per token.
+
+Only three tasks are imperfect, and two of the three are formatting:
+
+| Task | r1 | r2 | r3 | What happened |
+|---|---:|---:|---:|---|
+| `08-constraint-format` | 0.875 | 0.875 | 0.875 | one check failed every repeat: a line did not name a tool. r2 also emitted a stray lowercase `e` |
+| `14-schema-repair-2turn` | 0.667 | 1.000 | 1.000 | two correction calls instead of one; the artifact was correct in all three attempts |
+| `16-stateful-undo` | 1.000 | 0.500 | 1.000 | r2 dropped both the header and the entry it was told to keep, leaving `- charlie` alone |
+
+Against the previous local row, Qwen3.6 35B A3B at 0.9074 ± 0.198 on the same 18-task
+instrument, the mean is 7 points better and the spread is five times tighter. The spread is
+the part that matters for a fallback: Qwen3.6 loses roughly one attempt in five, Qwen4 about
+one in seventeen, and a fallback that fails erratically is worse than one that fails rarely.
+The gain sits in `05-memory-nodestructive` (0.72 to 1.00), `09-long-context-retrieval` (0.73
+to 1.00), `14-schema-repair-2turn` (0.61 to 0.89) and `16-stateful-undo` (0.67 to 0.83).
+
+Two measurements travel with this row:
+
+- **MTP off against on**, paired on 512-token generations on the same card: 30.5 to 40.1
+  tok/s, **+31.3%**, with 76.5% of drafts accepted and 24 MiB more resident. The row above
+  was measured with MTP on, variant `qwen4iq2`.
+- **The window is not the row's window.** The series ran at `--ctx 65536`; production serves
+  the same weights at 98,304 with a f16 K/V cache, which measured 465 tok/s prefill and 26.9
+  tok/s decode at 28K depth, holding 6.9 GiB of the 8 GiB card. The score is a 64K
+  measurement; the served window is 98K, and nothing here claims the score was re-measured
+  at that window.
 
 ### Nemotron 3.5 Lightning 30B: two defects a single pass would have missed
 
